@@ -3,7 +3,11 @@
   "displayName": "File Manager XT",
   "description": "An advanced file manager for VS Code. Organize your workspace with Custom Sets, Smart Groups, and Contextual Navigation.",
   "version": "0.2.0",
-  "publisher": "your-publisher-name",
+  "publisher": "ayauho",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ayauho/file-manager-xt.git"
+  },
   "engines": {
     "vscode": "^1.100.0"
   },
