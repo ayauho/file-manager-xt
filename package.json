@@ -1,0 +1,202 @@
+{
+  "name": "file-manager-xt",
+  "displayName": "File Manager XT",
+  "description": "An advanced file manager for VS Code. Organize your workspace with Custom Sets, Smart Groups, and Contextual Navigation.",
+  "version": "0.2.0",
+  "publisher": "your-publisher-name",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "file-manager-xt-container",
+          "title": "File Manager XT",
+          "icon": "$(folder-library)"
+        }
+      ]
+    },
+    "views": {
+      "file-manager-xt-container": [
+        {
+          "id": "fileManagerXt",
+          "name": "Workspace",
+          "icon": "$(folder-library)",
+          "type": "tree"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "fileManagerXt.refresh",
+        "title": "Refresh File Manager",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "fileManagerXt.openFile",
+        "title": "Open File"
+      },
+      {
+        "command": "fileManagerXt.clearRecent",
+        "title": "Clear Recent Files",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "fileManagerXt.addSet",
+        "title": "Add New Custom Set",
+        "icon": "$(add)"
+      },
+      {
+        "command": "fileManagerXt.renameSet",
+        "title": "Rename Set",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "fileManagerXt.deleteSet",
+        "title": "Delete Set",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "fileManagerXt.addActiveFileToThisSet",
+        "title": "Add Active File",
+        "icon": "$(add)"
+      },
+      {
+        "command": "fileManagerXt.removeFromFileSet",
+        "title": "Remove from Set",
+        "icon": "$(close)"
+      },
+      {
+        "command": "fileManagerXt.addFolder",
+        "title": "Add Folder to Workspace",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "fileManagerXt.removeFolder",
+        "title": "Remove Folder from Workspace",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "fileManagerXt.renameFolder",
+        "title": "Rename Folder Alias",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "fileManagerXt.toggleSort",
+        "title": "Toggle Sort Order",
+        "icon": "$(arrow-swap)"
+      },
+      {
+        "command": "fileManagerXt.moveSectionUp",
+        "title": "Move Section Up"
+      },
+      {
+        "command": "fileManagerXt.moveSectionDown",
+        "title": "Move Section Down"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "fileManagerXt.refresh",
+          "when": "view == fileManagerXt",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "when": "view == fileManagerXt && viewItem == recent-section",
+          "command": "fileManagerXt.clearRecent",
+          "group": "inline"
+        },
+        {
+          "when": "view == fileManagerXt && viewItem == custom-section",
+          "command": "fileManagerXt.addSet",
+          "group": "inline"
+        },
+        {
+          "when": "view == fileManagerXt && viewItem == customSet",
+          "command": "fileManagerXt.addActiveFileToThisSet",
+          "group": "inline@1"
+        },
+        {
+          "when": "view == fileManagerXt && viewItem == customSet",
+          "command": "fileManagerXt.toggleSort",
+          "group": "inline@2"
+        },
+        {
+          "when": "view == fileManagerXt && viewItem == customSet",
+          "command": "fileManagerXt.renameSet",
+          "group": "modification@1"
+        },
+        {
+          "when": "view == fileManagerXt && viewItem == customSet",
+          "command": "fileManagerXt.deleteSet",
+          "group": "modification@2"
+        },
+        {
+          "when": "view == fileManagerXt && viewItem == fileInSet",
+          "command": "fileManagerXt.removeFromFileSet",
+          "group": "modification@1"
+        },
+        {
+          "when": "view == fileManagerXt && viewItem == folders-section",
+          "command": "fileManagerXt.addFolder",
+          "group": "inline"
+        },
+        {
+          "when": "view == fileManagerXt && viewItem == group",
+          "command": "fileManagerXt.toggleSort",
+          "group": "inline"
+        },
+        {
+          "when": "view == fileManagerXt && viewItem == folder",
+          "command": "fileManagerXt.toggleSort",
+          "group": "inline"
+        },
+        {
+          "when": "view == fileManagerXt && viewItem == folder",
+          "command": "fileManagerXt.renameFolder",
+          "group": "modification@1"
+        },
+        {
+          "when": "view == fileManagerXt && viewItem == folder",
+          "command": "fileManagerXt.removeFolder",
+          "group": "modification@2"
+        },
+        {
+          "when": "view == fileManagerXt && (viewItem == recent-section || viewItem == custom-section || viewItem == groups-section || viewItem == folders-section)",
+          "command": "fileManagerXt.moveSectionUp",
+          "group": "navigation"
+        },
+        {
+          "when": "view == fileManagerXt && (viewItem == recent-section || viewItem == custom-section || viewItem == groups-section || viewItem == folders-section)",
+          "command": "fileManagerXt.moveSectionDown",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "compile": "npm run lint",
+    "pretest": "npm run compile",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.100.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "20.x",
+    "eslint": "^9.16.0",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.4.1"
+  }
+}
